@@ -12,7 +12,7 @@ function gallery(cat){UI.page(`${back}<h2>Pilih gambar</h2><div class="row">${['
 function setup(){UI.page(`${back}<h2>Pilih tingkat</h2><div class="row">${Object.entries(MODES).map(([k,v])=>`<button data-a="mode" data-v="${k}" class="${k==pick.mode?'on':''}">${v}</button>`).join('')}</div><p>Jumlah kepingan:</p><div class="row">${COUNTS.map(n=>`<button class="p" data-a="go" data-v="${n}">${n}</button>`).join('')}</div>`)}
 async function play(s,restore){const img=new Image();img.src=s.src||Gallery.url(s.img);await img.decode();
 cur=s;paused=false;UI.close();$('#app').hidden=true;$('#game').hidden=false;Sound.music();
-pz=new Puzzle($('#cv'),img,s.count,{rotate:s.mode=='rotate',onMove(){cur.moves++;persist();hud()},onChange(){persist();hud()}});
+pz=new Puzzle($('#cv'),img,s.count,{rotate:s.mode=='rotate',ghost:s.mode!='mystery',onMove(){cur.moves++;persist();hud()},onChange(){persist();hud()}});
 if(restore){ // bentuk potongan harus sama seperti saat disimpan
  const shape=s.seed;seeded(shape,()=>Object.assign(pz,Gen.cut(s.count,1200,900)));pz.pieces.forEach((p,i)=>Object.assign(p,s.state[i]));pz.order=s.order;pz.fit()}
 else{s.seed=Date.now()%2147483646+1;seeded(s.seed,()=>Object.assign(pz,Gen.cut(s.count,1200,900)));pz.pieces.forEach(p=>Object.assign(p,{x:0,y:0,r:0,l:false}));pz.start();persist()}
