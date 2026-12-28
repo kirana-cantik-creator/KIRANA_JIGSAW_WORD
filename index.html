@@ -1,0 +1,10 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kirana Jigsaw World</title><meta name="theme-color" content="#e83e8c">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icons/icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body><main id="app"></main>
+<section id="game" hidden><header><button data-g="exit">‹ Kembali</button><span id="hud"></span><button data-g="pause">Jeda</button></header>
+<canvas id="cv"></canvas>
+<nav><button data-g="undo">Undo</button><button data-g="redo">Redo</button><button data-g="rot">Putar</button><button data-g="multi">Pilih banyak</button><button data-g="sort">Rapikan tepi</button><button data-g="hint">Petunjuk</button><button data-g="prev">Lihat gambar</button><button data-g="in">Zoom +</button><button data-g="out">Zoom −</button><button data-g="fit">Pas layar</button></nav></section>
+<div id="modal" hidden></div><input id="file" type="file" accept="image/*" hidden>
+<script src="storage.js"></script><script src="audio.js"></script><script src="gallery.js"></script><script src="puzzle-generator.js"></script><script src="puzzle-engine.js"></script><script src="ui.js"></script><script src="game.js"></script></body></html>
