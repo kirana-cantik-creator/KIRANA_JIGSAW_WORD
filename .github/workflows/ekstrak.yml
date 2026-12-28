@@ -1,0 +1,39 @@
+name: Ekstrak ZIP ke root
+
+on:
+  push:
+    paths: ['*.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ekstrak, hapus ZIP, simpan
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "Tidak ada ZIP"; exit 0; fi
+          for z in "${zips[@]}"; do
+            unzip -o "$z" -x '.github/*'
+            rm "$z"
+          done
+          # Jangan timpa file foto yang sudah kamu ganti
+          git checkout -- gallery.js 2>/dev/null || true
+          git checkout -- service-worker.js 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Ekstrak ZIP"
+          git push
+
+      - name: Perbarui GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
